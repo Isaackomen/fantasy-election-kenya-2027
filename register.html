@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Fantasy Election Kenya 2027</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFF9EF;
+            color: #171717;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.09);
+        }
+
+        .register-header {
+            background: #075B35;
+            color: white;
+            padding: 30px;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .brand span {
+            background: #F4B942;
+            color: #171717;
+            padding: 7px 10px;
+            border-radius: 7px;
+            margin-right: 8px;
+        }
+
+        .register-header h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .register-header p {
+            color: #E7F2EB;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .register-form {
+            padding: 30px;
+        }
+
+        .register-form h2 {
+            font-size: 21px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D9D9D9;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #087A45;
+            box-shadow: 0 0 0 3px rgba(8,122,69,0.1);
+        }
+
+        .password-help {
+            font-size: 12px;
+            color: #666;
+            margin-top: 6px;
+        }
+
+        .create-button {
+            width: 100%;
+            padding: 15px;
+            background: #087A45;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .create-button:hover {
+            background: #075B35;
+        }
+
+        .create-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.success {
+            display: block;
+            background: #E7F5EC;
+            color: #075B35;
+        }
+
+        .message.error {
+            display: block;
+            background: #FCE8E8;
+            color: #A51D1D;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #087A45;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .disclaimer {
+            padding: 18px 25px;
+            background: #FAFAFA;
+            border-top: 1px solid #EEEEEE;
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .register-header,
+            .register-form {
+                padding: 24px;
+            }
+
+            .register-header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="register-container">
+
+        <header class="register-header">
+            <div class="brand">
+                <span>F</span> FANTASY ELECTION
+            </div>
+
+            <h1>Join the game.</h1>
+
+            <p>
+                Create your account and get ready to predict
+                Kenya's 2027 election.
+            </p>
+        </header>
+
+        <section class="register-form">
+
+            <h2>Create your account</h2>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="username">Choose a username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="e.g. ElectionMaster"
+                        minlength="3"
+                        maxlength="20"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        required
+                        autocomplete="new-password"
+                    >
+                    <p class="password-help">
+                        Use at least 8 characters.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter your password again"
+                        minlength="8"
+                        required
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <button type="submit" class="create-button" id="createButton">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </section>
+
+        <footer class="disclaimer">
+            Independent prediction game. Not affiliated with
+            IEBC or the Government of Kenya.
+        </footer>
+
+    </main>
+
+    <!-- Supabase library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Our Supabase connection -->
+    <script src="auth.js"></script>
+
+    <!-- Registration functionality -->
+    <script>
+        const registerForm = document.getElementById("registerForm");
+        const message = document.getElementById("message");
+        const createButton = document.getElementById("createButton");
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = "message " + type;
+        }
+
+        registerForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (username.length < 3 || username.length > 20) {
+                showMessage("Your username must be between 3 and 20 characters.", "error");
+                return;
+            }
+
+            if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                showMessage("Use only letters, numbers and underscores in your username.", "error");
+                return;
+            }
+
+            if (password.length < 8) {
+                showMessage("Your password must contain at least 8 characters.", "error");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage("Your passwords do not match.", "error");
+                return;
+            }
+
+            if (!window.supabaseClient) {
+                showMessage("The authentication connection could not load. Please try again later.", "error");
+                return;
+            }
+
+            createButton.disabled = true;
+            createButton.textContent = "Creating account...";
+
+            try {
+                const { data, error } = await window.supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            username: username
+                        },
+                        emailRedirectTo: window.location.origin + "/dashboard.html"
+                    }
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                if (data.session) {
+                    showMessage(
+                        "Your account has been created and you are signed in. Dashboard access will be available once we build it.",
+                        "success"
+                    );
+                } else {
+                    showMessage(
+                        "Your account registration has been submitted. Please check your email and click the verification link before signing in.",
+                        "success"
+                    );
+                }
+
+                registerForm.reset();
+
+            } catch (error) {
+                showMessage(error.message || "Registration failed. Please try again.", "error");
+
+            } finally {
+                createButton.disabled = false;
+                createButton.textContent = "Create Account";
+            }
+        });
+    </script>
+
+</body>
+</html>
