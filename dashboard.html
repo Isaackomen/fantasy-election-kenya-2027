@@ -298,6 +298,29 @@
             font-weight: bold;
         }
 
+        /* LOADING AND ERROR MESSAGES */
+
+        #loadingScreen {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 25px;
+            text-align: center;
+            color: var(--green-dark);
+            font-weight: bold;
+            line-height: 1.7;
+        }
+
+        #dashboardContent {
+            display: none;
+        }
+
+        #errorMessage {
+            display: none;
+            margin-top: 12px;
+            color: var(--red);
+            font-size: 13px;
+        }
+
         /* FOOTER */
 
         footer {
@@ -307,21 +330,6 @@
             padding: 28px 15px;
             font-size: 11px;
             line-height: 1.8;
-        }
-
-        /* LOADING SCREEN */
-
-        #loadingScreen {
-            max-width: 500px;
-            margin: 100px auto;
-            padding: 25px;
-            text-align: center;
-            color: var(--green-dark);
-            font-weight: bold;
-        }
-
-        #dashboardContent {
-            display: none;
         }
 
         /* MOBILE */
@@ -399,6 +407,7 @@
 
     <div id="loadingScreen">
         Checking your player account...
+        <div id="errorMessage"></div>
     </div>
 
     <div id="dashboardContent">
@@ -452,20 +461,20 @@
 
                 <div class="stat-card">
                     <span>TOTAL POINTS</span>
-                    <h2>--</h2>
-                    <small>Awaiting scoring system</small>
+                    <h2 id="totalPoints">0</h2>
+                    <small>Your accumulated game points</small>
                 </div>
 
                 <div class="stat-card">
                     <span>PREDICTIONS MADE</span>
-                    <h2>--</h2>
-                    <small>Awaiting prediction records</small>
+                    <h2 id="predictionsMade">0</h2>
+                    <small>Your submitted predictions</small>
                 </div>
 
                 <div class="stat-card">
                     <span>LEAGUE RANK</span>
                     <h2>--</h2>
-                    <small>Awaiting league participation</small>
+                    <small>League ranking system coming soon</small>
                 </div>
 
             </section>
@@ -565,14 +574,10 @@
 
         <footer>
             Fantasy Election Kenya 2027
-
             <br>
-
             Independent prediction game. Not affiliated with IEBC
             or the Government of Kenya.
-
             <br>
-
             Play responsibly. Predictions are not actual votes.
         </footer>
 
@@ -590,42 +595,82 @@
             const dashboardContent =
                 document.getElementById("dashboardContent");
 
+            const errorMessage =
+                document.getElementById("errorMessage");
+
             try {
 
-                const { data, error } =
+                // STEP 1: Verify the player's login session
+
+                const { data: sessionData, error: sessionError } =
                     await window.supabaseClient.auth.getSession();
 
-                if (error) {
-                    throw error;
+                if (sessionError) {
+                    throw sessionError;
                 }
 
-                const session = data.session;
+                const session = sessionData.session;
 
                 if (!session) {
                     window.location.replace("login.html");
                     return;
                 }
 
+                // STEP 2: Fetch the player's profile from Supabase
+
+                const { data: profile, error: profileError } =
+                    await window.supabaseClient
+                        .from("profiles")
+                        .select("username, total_points, predictions_made")
+                        .eq("id", session.user.id)
+                        .single();
+
+                if (profileError) {
+                    throw profileError;
+                }
+
+                if (!profile) {
+                    throw new Error("Your player profile could not be found.");
+                }
+
+                // STEP 3: Display the real profile information
+
                 const username =
-                    session.user.user_metadata?.username || "Player";
+                    profile.username ||
+                    session.user.user_metadata?.username ||
+                    "Player";
 
                 document.getElementById("playerName").textContent =
                     username;
+
+                document.getElementById("totalPoints").textContent =
+                    Number(profile.total_points || 0).toLocaleString();
+
+                document.getElementById("predictionsMade").textContent =
+                    Number(profile.predictions_made || 0).toLocaleString();
+
+                // STEP 4: Display the dashboard
 
                 loadingScreen.style.display = "none";
                 dashboardContent.style.display = "block";
 
             } catch (error) {
 
-                console.error("Dashboard authentication error:", error);
+                console.error("Dashboard loading error:", error);
 
-                loadingScreen.textContent =
-                    "We couldn't verify your account. Please refresh the page or sign in again.";
+                errorMessage.style.display = "block";
+
+                errorMessage.textContent =
+                    "We couldn't load your player profile. Please refresh the page or sign in again.";
 
             }
         }
 
+        // Load dashboard when page opens
+
         loadDashboard();
+
+        // LOGOUT FUNCTION
 
         document.getElementById("logoutButton")
             .addEventListener("click", async function() {
@@ -651,6 +696,7 @@
                 window.location.replace("login.html");
 
             });
+
     </script>
 
 </body>
