@@ -5,10 +5,10 @@
 // ==========================================
 
 // 1. Your Supabase project URL
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+const SUPABASE_URL = "https://axmsplqokmlmhppxlccg.supabase.co/rest/v1/";
 
 // 2. Your Supabase publishable key
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_rE2dG11qMaepZySvTlJp5A_24cZiEiz";
 
 // 3. Connect to Supabase
 const supabaseClient = window.supabase.createClient(
