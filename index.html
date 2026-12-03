@@ -28,6 +28,7 @@
             <nav class="main-nav">
                 <a href="#how-it-works">How to play</a>
                 <a href="#predictions">Predictions</a>
+                <a href="#choose-election">Choose a race</a>
                 <a href="#leagues">Private leagues</a>
             </nav>
 
@@ -61,8 +62,8 @@
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#join" class="primary-button">
-                            Get started →
+                        <a href="#choose-election" class="primary-button">
+                            Choose your race →
                         </a>
 
                         <a href="#how-it-works" class="secondary-button">
@@ -308,6 +309,96 @@
                 </p>
 
             </div>
+        </section>
+
+        <!-- ELECTION SELECTION -->
+        <section class="election-selector-section" id="choose-election">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">BUILD YOUR PREDICTION</span>
+
+                    <h2>
+                        CHOOSE YOUR
+                        <span>ELECTION BATTLE.</span>
+                    </h2>
+
+                    <p>
+                        Select an elective position and the area
+                        where you want to make your prediction.
+                    </p>
+                </div>
+
+                <div class="election-selector">
+
+                    <!-- ELECTIVE POSITION -->
+                    <div class="selector-field">
+
+                        <label for="officeSelect">
+                            1. Choose an elective position
+                        </label>
+
+                        <select id="officeSelect">
+                            <option value="">Select an elective position</option>
+                            <option value="president">President</option>
+                            <option value="governor">Governor</option>
+                            <option value="senator">Senator</option>
+                            <option value="woman-rep">Woman Representative</option>
+                            <option value="mp">Member of Parliament (MP)</option>
+                            <option value="mca">Member of County Assembly (MCA)</option>
+                        </select>
+
+                    </div>
+
+                    <!-- COUNTY -->
+                    <div class="selector-field">
+
+                        <label for="countySelect">
+                            2. Choose a county
+                        </label>
+
+                        <select id="countySelect" disabled>
+                            <option value="">Choose a county</option>
+                        </select>
+
+                    </div>
+
+                    <!-- CONSTITUENCY -->
+                    <div class="selector-field">
+
+                        <label for="constituencySelect">
+                            3. Choose a constituency
+                        </label>
+
+                        <select id="constituencySelect" disabled>
+                            <option value="">Choose a constituency</option>
+                        </select>
+
+                    </div>
+
+                    <!-- WARD -->
+                    <div class="selector-field">
+
+                        <label for="wardSelect">
+                            4. Choose a ward
+                        </label>
+
+                        <select id="wardSelect" disabled>
+                            <option value="">Choose a ward</option>
+                        </select>
+
+                    </div>
+
+                    <!-- SELECTION MESSAGE -->
+                    <div id="selectionMessage" class="selection-message" aria-live="polite">
+                        Start by selecting an elective position.
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
         <!-- PRIVATE LEAGUES -->
