@@ -27,7 +27,7 @@
 
         .register-container {
             width: 100%;
-            max-width: 460px;
+            max-width: 470px;
             background: white;
             border-radius: 18px;
             overflow: hidden;
@@ -37,22 +37,26 @@
         .register-header {
             background: #075B35;
             color: white;
-            padding: 30px;
+            padding: 32px;
         }
 
         .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 17px;
             font-weight: 800;
-            letter-spacing: 1px;
-            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+            margin-bottom: 32px;
         }
 
-        .brand span {
+        .brand-mark {
             background: #F4B942;
             color: #171717;
-            padding: 7px 10px;
+            padding: 8px 12px;
             border-radius: 7px;
-            margin-right: 8px;
+            font-size: 21px;
         }
 
         .register-header h1 {
@@ -67,16 +71,23 @@
         }
 
         .register-form {
-            padding: 30px;
+            padding: 32px;
         }
 
         .register-form h2 {
             font-size: 21px;
-            margin-bottom: 22px;
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 24px;
+            line-height: 1.5;
         }
 
         .form-group {
-            margin-bottom: 17px;
+            margin-bottom: 19px;
         }
 
         label {
@@ -100,10 +111,32 @@
             box-shadow: 0 0 0 3px rgba(8,122,69,0.1);
         }
 
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #087A45;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 5px;
+        }
+
         .password-help {
             font-size: 12px;
-            color: #666;
-            margin-top: 6px;
+            color: #777;
+            margin-top: 7px;
         }
 
         .create-button {
@@ -117,6 +150,7 @@
             font-weight: 700;
             cursor: pointer;
             margin-top: 8px;
+            transition: background 0.2s;
         }
 
         .create-button:hover {
@@ -151,7 +185,7 @@
 
         .login-link {
             text-align: center;
-            margin-top: 22px;
+            margin-top: 24px;
             font-size: 14px;
         }
 
@@ -161,8 +195,12 @@
             text-decoration: none;
         }
 
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
         .disclaimer {
-            padding: 18px 25px;
+            padding: 19px 25px;
             background: #FAFAFA;
             border-top: 1px solid #EEEEEE;
             text-align: center;
@@ -184,6 +222,10 @@
             .register-header h1 {
                 font-size: 25px;
             }
+
+            .brand {
+                font-size: 14px;
+            }
         }
     </style>
 </head>
@@ -193,21 +235,28 @@
     <main class="register-container">
 
         <header class="register-header">
+
             <div class="brand">
-                <span>F</span> FANTASY ELECTION
+                <span class="brand-mark">F</span>
+                <span>FANTASY ELECTION<br>KENYA 2027</span>
             </div>
 
             <h1>Join the game.</h1>
 
             <p>
-                Create your account and get ready to predict
-                Kenya's 2027 election.
+                Create your player account and get ready to
+                predict Kenya's 2027 general election.
             </p>
+
         </header>
 
         <section class="register-form">
 
             <h2>Create your account</h2>
+
+            <p class="intro">
+                Choose your player identity and register to get started.
+            </p>
 
             <div id="message" class="message" role="status" aria-live="polite"></div>
 
@@ -215,10 +264,11 @@
 
                 <div class="form-group">
                     <label for="username">Choose a username</label>
+
                     <input
                         type="text"
                         id="username"
-                        placeholder="e.g. ElectionMaster"
+                        placeholder="e.g. ElectionMaster27"
                         minlength="3"
                         maxlength="20"
                         required
@@ -228,6 +278,7 @@
 
                 <div class="form-group">
                     <label for="email">Email address</label>
+
                     <input
                         type="email"
                         id="email"
@@ -238,15 +289,29 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Create a password"
-                        minlength="8"
-                        required
-                        autocomplete="new-password"
-                    >
+                    <label for="password">Create password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            minlength="8"
+                            required
+                            autocomplete="new-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
+
                     <p class="password-help">
                         Use at least 8 characters.
                     </p>
@@ -254,17 +319,34 @@
 
                 <div class="form-group">
                     <label for="confirmPassword">Confirm password</label>
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Enter your password again"
-                        minlength="8"
-                        required
-                        autocomplete="new-password"
-                    >
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Enter your password again"
+                            minlength="8"
+                            required
+                            autocomplete="new-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
                 </div>
 
-                <button type="submit" class="create-button" id="createButton">
+                <button
+                    type="submit"
+                    class="create-button"
+                    id="createButton"
+                >
                     Create Account
                 </button>
 
@@ -272,7 +354,7 @@
 
             <p class="login-link">
                 Already have an account?
-                <a href="login.html">Login</a>
+                <a href="login.html">Login here</a>
             </p>
 
         </section>
@@ -284,13 +366,9 @@
 
     </main>
 
-    <!-- Supabase library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Our Supabase connection -->
     <script src="auth.js"></script>
 
-    <!-- Registration functionality -->
     <script>
         const registerForm = document.getElementById("registerForm");
         const message = document.getElementById("message");
@@ -301,6 +379,20 @@
             message.className = "message " + type;
         }
 
+        // Show or hide password
+        document.querySelectorAll(".toggle-password").forEach(button => {
+            button.addEventListener("click", function() {
+                const target = document.getElementById(this.dataset.target);
+                const isVisible = target.type === "text";
+
+                target.type = isVisible ? "password" : "text";
+                this.textContent = isVisible ? "Show" : "Hide";
+                this.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+                this.setAttribute("aria-pressed", String(!isVisible));
+            });
+        });
+
+        // Register player
         registerForm.addEventListener("submit", async function(event) {
             event.preventDefault();
 
@@ -310,7 +402,7 @@
             const confirmPassword = document.getElementById("confirmPassword").value;
 
             if (username.length < 3 || username.length > 20) {
-                showMessage("Your username must be between 3 and 20 characters.", "error");
+                showMessage("Username must be between 3 and 20 characters.", "error");
                 return;
             }
 
@@ -320,7 +412,7 @@
             }
 
             if (password.length < 8) {
-                showMessage("Your password must contain at least 8 characters.", "error");
+                showMessage("Password must contain at least 8 characters.", "error");
                 return;
             }
 
@@ -330,7 +422,7 @@
             }
 
             if (!window.supabaseClient) {
-                showMessage("The authentication connection could not load. Please try again later.", "error");
+                showMessage("Supabase connection is unavailable. Please refresh and try again.", "error");
                 return;
             }
 
@@ -355,12 +447,12 @@
 
                 if (data.session) {
                     showMessage(
-                        "Your account has been created and you are signed in. Dashboard access will be available once we build it.",
+                        "Your account has been created. Your dashboard will be available soon.",
                         "success"
                     );
                 } else {
                     showMessage(
-                        "Your account registration has been submitted. Please check your email and click the verification link before signing in.",
+                        "Registration successful! Check your email and click the verification link to confirm your account.",
                         "success"
                     );
                 }
@@ -368,7 +460,12 @@
                 registerForm.reset();
 
             } catch (error) {
-                showMessage(error.message || "Registration failed. Please try again.", "error");
+                console.error("Registration error:", error);
+
+                showMessage(
+                    error.message || "Registration failed. Please try again.",
+                    "error"
+                );
 
             } finally {
                 createButton.disabled = false;
