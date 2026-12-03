@@ -877,3 +877,146 @@ a {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =====================================
+   LOGIN AND AUTHENTICATION PAGES
+===================================== */
+
+.auth-container {
+    width: min(440px, 92%);
+    margin: 65px auto;
+    padding: 38px 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.auth-container h1 {
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.auth-container h2 {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.auth-container > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.auth-container form {
+    text-align: left;
+}
+
+.auth-container label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 17px 0 7px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--cream);
+    font-size: 15px;
+    outline: none;
+}
+
+.auth-container input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-light);
+}
+
+.auth-container form div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-container form div input {
+    flex: 1;
+    min-width: 0;
+}
+
+#togglePassword {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-container form > p {
+    text-align: right;
+    margin: 12px 0 20px;
+    font-size: 13px;
+}
+
+.auth-container a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.auth-container a:hover {
+    color: var(--red);
+}
+
+#loginButton {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#loginButton:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+#loginButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 18px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.auth-container > a:last-child {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .auth-container {
+        margin: 35px auto;
+        padding: 28px 20px;
+    }
+
+    .auth-container h2 {
+        font-size: 26px;
+    }
+}
