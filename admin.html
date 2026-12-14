@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration | Fantasy Election Kenya 2027</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --green: #087A45;
+            --green-dark: #075B35;
+            --gold: #F4B942;
+            --cream: #FFF9EF;
+            --white: #FFFFFF;
+            --black: #171717;
+            --muted: #777777;
+            --border: #E9E5DD;
+            --red: #D62828;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--black);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--green-dark);
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .header-content {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-actions a {
+            color: white;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .logout-button {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        main {
+            width: min(1250px, 92%);
+            margin: 35px auto 60px;
+        }
+
+        #loadingScreen {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 30px;
+            text-align: center;
+            line-height: 1.8;
+            color: var(--green-dark);
+            font-weight: bold;
+        }
+
+        #adminContent,
+        #accessDenied {
+            display: none;
+        }
+
+        .welcome {
+            background:
+                radial-gradient(circle at 90% 10%,
+                rgba(244,185,66,0.2), transparent 30%),
+                linear-gradient(120deg,
+                var(--green), var(--green-dark));
+            color: white;
+            padding: 38px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-label {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .welcome h1 {
+            font-size: clamp(27px, 4vw, 40px);
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: rgba(255,255,255,0.85);
+            line-height: 1.7;
+            font-size: 14px;
+            max-width: 650px;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 9px 13px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.12);
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .section-heading {
+            margin: 35px 0 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .stat-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: var(--green-dark);
+            font-size: 27px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .management-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .management-card h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .management-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 7px 10px;
+            border-radius: 4px;
+            background: #FFF0CD;
+            color: #805900;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .super-admin-only {
+            display: none;
+        }
+
+        #accessDenied {
+            max-width: 550px;
+            margin: 90px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #accessDenied h2 {
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        #accessDenied p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .error-text {
+            color: var(--red);
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        footer {
+            background: var(--black);
+            color: #BDBDBD;
+            text-align: center;
+            padding: 25px;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                padding: 15px 4%;
+            }
+
+            .brand {
+                font-size: 11px;
+            }
+
+            .header-actions a {
+                display: none;
+            }
+
+            main {
+                margin-top: 22px;
+            }
+
+            .welcome {
+                padding: 25px 20px;
+            }
+
+            .stats-grid,
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <span>F</span> FEK 2027 | ADMINISTRATION
+            </div>
+
+            <div class="header-actions">
+                <a href="dashboard.html">Player Dashboard</a>
+                <button class="logout-button" id="logoutButton">
+                    Log Out
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div id="loadingScreen">
+            Verifying administrator access...
+        </div>
+
+        <section id="accessDenied">
+            <h2>Access Restricted</h2>
+            <p id="deniedMessage">
+                Your account does not have administrator access.
+            </p>
+            <a href="dashboard.html" class="back-button">
+                Return to Player Dashboard
+            </a>
+        </section>
+
+        <div id="adminContent">
+
+            <section class="welcome">
+                <div class="welcome-label">
+                    FEK ADMINISTRATION
+                </div>
+
+                <h1>Welcome, Administrator</h1>
+
+                <p>
+                    Manage election candidates, contests, evidence
+                    submissions and platform administration from
+                    one central control area.
+                </p>
+
+                <div class="admin-badge" id="roleBadge">
+                    VERIFYING ROLE
+                </div>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <h2>Platform Overview</h2>
+                    <p>
+                        Your central administration workspace.
+                        Live statistics will be connected in the
+                        next development phase.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>CANDIDATES</span>
+                        <h2>--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>ELECTION CONTESTS</span>
+                        <h2>--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>PENDING EVIDENCE</span>
+                        <h2>--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>ADMINISTRATORS</span>
+                        <h2>--</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <h2>Election Management</h2>
+                    <p>
+                        Tools for maintaining accurate and verified
+                        election information.
+                    </p>
+                </div>
+
+                <div class="management-grid">
+
+                    <article class="management-card">
+                        <h3>Candidate Management</h3>
+                        <p>
+                            Review candidate profiles, verification
+                            information and candidate activity.
+                        </p>
+                        <span class="status">COMING NEXT</span>
+                    </article>
+
+                    <article class="management-card">
+                        <h3>Contest Management</h3>
+                        <p>
+                            Review election contests and manage
+                            contest approval and activity.
+                        </p>
+                        <span class="status">COMING NEXT</span>
+                    </article>
+
+                    <article class="management-card">
+                        <h3>Evidence Review</h3>
+                        <p>
+                            Examine submitted evidence and process
+                            verification decisions.
+                        </p>
+                        <span class="status">COMING NEXT</span>
+                    </article>
+
+                    <article class="management-card">
+                        <h3>Electoral Areas</h3>
+                        <p>
+                            Manage the county, constituency and
+                            ward structure used by the platform.
+                        </p>
+                        <span class="status">COMING NEXT</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="super-admin-only" id="superAdminSection">
+                <div class="section-heading">
+                    <h2>Super Administrator Controls</h2>
+                    <p>
+                        Restricted controls for managing
+                        administrator accounts and platform access.
+                    </p>
+                </div>
+
+                <div class="management-grid">
+                    <article class="management-card">
+                        <h3>Administrator Management</h3>
+                        <p>
+                            Appoint, review and deactivate
+                            election administrators.
+                        </p>
+                        <span class="status">COMING NEXT</span>
+                    </article>
+
+                    <article class="management-card">
+                        <h3>Platform Security</h3>
+                        <p>
+                            Review administrative access and
+                            security activity.
+                        </p>
+                        <span class="status">COMING NEXT</span>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Fantasy Election Kenya 2027
+        <br>
+        Independent prediction game. Not affiliated with IEBC
+        or the Government of Kenya.
+        <br>
+        Administrative actions must follow platform security rules.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js"></script>
+
+    <script>
+        async function initializeAdminDashboard() {
+
+            const loadingScreen =
+                document.getElementById("loadingScreen");
+
+            const adminContent =
+                document.getElementById("adminContent");
+
+            const accessDenied =
+                document.getElementById("accessDenied");
+
+            const deniedMessage =
+                document.getElementById("deniedMessage");
+
+            try {
+
+                // STEP 1: Verify login session
+
+                const { data: sessionData, error: sessionError } =
+                    await window.supabaseClient.auth.getSession();
+
+                if (sessionError) {
+                    throw sessionError;
+                }
+
+                const session = sessionData.session;
+
+                if (!session) {
+                    window.location.replace("login.html");
+                    return;
+                }
+
+                // STEP 2: Verify active administrator status
+
+                const { data: activeAdmin, error: activeError } =
+                    await window.supabaseClient.rpc("is_active_admin");
+
+                if (activeError) {
+                    throw activeError;
+                }
+
+                if (activeAdmin !== true) {
+                    loadingScreen.style.display = "none";
+                    accessDenied.style.display = "block";
+                    return;
+                }
+
+                // STEP 3: Check super-admin status
+
+                const { data: superAdmin, error: superError } =
+                    await window.supabaseClient.rpc("is_super_admin");
+
+                if (superError) {
+                    throw superError;
+                }
+
+                // STEP 4: Display verified administrator workspace
+
+                document.getElementById("roleBadge").textContent =
+                    superAdmin === true
+                        ? "SUPER ADMINISTRATOR"
+                        : "ELECTION ADMINISTRATOR";
+
+                if (superAdmin === true) {
+                    document.getElementById(
+                        "superAdminSection"
+                    ).style.display = "block";
+                }
+
+                loadingScreen.style.display = "none";
+                adminContent.style.display = "block";
+
+            } catch (error) {
+
+                console.error("Admin authorization error:", error);
+
+                loadingScreen.style.display = "none";
+                accessDenied.style.display = "block";
+
+                deniedMessage.textContent =
+                    "We could not verify your administrator access. Please refresh or sign in again.";
+
+            }
+        }
+
+        // Start authorization check
+
+        initializeAdminDashboard();
+
+        // Logout
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", async function() {
+
+                this.disabled = true;
+                this.textContent = "Logging out...";
+
+                const { error } =
+                    await window.supabaseClient.auth.signOut();
+
+                if (error) {
+                    console.error("Logout error:", error);
+
+                    alert("Unable to log out. Please try again.");
+
+                    this.disabled = false;
+                    this.textContent = "Log Out";
+                    return;
+                }
+
+                window.location.replace("login.html");
+            });
+    </script>
+
+</body>
+</html>
