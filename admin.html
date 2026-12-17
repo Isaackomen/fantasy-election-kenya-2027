@@ -16,7 +16,7 @@
 <div class="field"><label for="area">Electoral area *</label><select id="area" required disabled><option>Choose position first</option></select></div>
 <div class="field"><label for="party">Party name</label><input id="party" maxlength="120"></div>
 <div class="field"><label for="partyAbbr">Party abbreviation</label><input id="partyAbbr" maxlength="30"></div>
-<div class="field"><label for="status">Aspirant status *</label><select id="status"><option value="aspirant">Aspirant</option><option value="declared">Declared candidate</option><option value="incumbent">Incumbent seeking re-election</option><option value="withdrawn">Withdrawn</option><option value="unknown">Unconfirmed</option></select></div>
+<div class="field"><label for="status">Aspirant status *</label><select id="status"><option value="REPORTED_ASPIRANT">Reported aspirant</option><option value="REGISTERED_ASPIRANT">Registered aspirant</option><option value="PARTY_CLEARED">Party cleared</option><option value="PARTY_NOMINEE">Party nominee</option><option value="IEBC_CONFIRMED">IEBC confirmed</option></select></div>
 <div class="field"><label for="year">Election year</label><input id="year" type="number" value="2027" min="2027" max="2027" required></div>
 <div class="field full"><label for="bio">Neutral biography / profile</label><textarea id="bio" maxlength="5000"></textarea></div></div>
 <div class="checks"><label><input type="checkbox" id="incumbent"> Incumbent</label><label><input type="checkbox" id="verified"> Mark candidate verified</label><label><input type="checkbox" id="approved"> Approve contest for public display</label><label><input type="checkbox" id="active" checked> Contest active</label></div>
