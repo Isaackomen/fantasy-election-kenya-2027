@@ -1,312 +1,43 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="theme-color" content="#090c17">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Administration | Fantasy Election Kenya 2027</title>
-
-        <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="broadsheet-app.css">
-</head>
-
-<body>
-
-    <header>
-        <div class="header-content">
-            <div class="brand">
-                <span>F</span> FEK 2027 | ADMINISTRATION
-            </div>
-
-            <div class="header-actions">
-                <a href="dashboard.html">Player Dashboard</a>
-                <button class="logout-button" id="logoutButton">
-                    Log Out
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main>
-
-        <div id="loadingScreen">
-            Verifying administrator access...
-        </div>
-
-        <section id="accessDenied">
-            <h2>Access Restricted</h2>
-            <p id="deniedMessage">
-                Your account does not have administrator access.
-            </p>
-            <a href="dashboard.html" class="back-button">
-                Return to Player Dashboard
-            </a>
-        </section>
-
-        <div id="adminContent">
-
-            <section class="welcome">
-                <div class="welcome-label">
-                    FEK ADMINISTRATION
-                </div>
-
-                <h1>Welcome, Administrator</h1>
-
-                <p>
-                    Manage election candidates, contests, evidence
-                    submissions and platform administration from
-                    one central control area.
-                </p>
-
-                <div class="admin-badge" id="roleBadge">
-                    VERIFYING ROLE
-                </div>
-            </section>
-
-            <section>
-                <div class="section-heading">
-                    <h2>Platform Overview</h2>
-                    <p>
-                        Your central administration workspace.
-                        Live statistics will be connected in the
-                        next development phase.
-                    </p>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <span>CANDIDATES</span>
-                        <h2>--</h2>
-                    </div>
-
-                    <div class="stat-card">
-                        <span>ELECTION CONTESTS</span>
-                        <h2>--</h2>
-                    </div>
-
-                    <div class="stat-card">
-                        <span>PENDING EVIDENCE</span>
-                        <h2>--</h2>
-                    </div>
-
-                    <div class="stat-card">
-                        <span>ADMINISTRATORS</span>
-                        <h2>--</h2>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <div class="section-heading">
-                    <h2>Election Management</h2>
-                    <p>
-                        Tools for maintaining accurate and verified
-                        election information.
-                    </p>
-                </div>
-
-                <div class="management-grid">
-
-                    <article class="management-card">
-                        <h3>Candidate Management</h3>
-                        <p>
-                            Review candidate profiles, verification
-                            information and candidate activity.
-                        </p>
-                        <span class="status">COMING NEXT</span>
-                    </article>
-
-                    <article class="management-card">
-                        <h3>Contest Management</h3>
-                        <p>
-                            Review election contests and manage
-                            contest approval and activity.
-                        </p>
-                        <span class="status">COMING NEXT</span>
-                    </article>
-
-                    <article class="management-card">
-                        <h3>Evidence Review</h3>
-                        <p>
-                            Examine submitted evidence and process
-                            verification decisions.
-                        </p>
-                        <span class="status">COMING NEXT</span>
-                    </article>
-
-                    <article class="management-card">
-                        <h3>Electoral Areas</h3>
-                        <p>
-                            Manage the county, constituency and
-                            ward structure used by the platform.
-                        </p>
-                        <span class="status">COMING NEXT</span>
-                    </article>
-
-                </div>
-            </section>
-
-            <section class="super-admin-only" id="superAdminSection">
-                <div class="section-heading">
-                    <h2>Super Administrator Controls</h2>
-                    <p>
-                        Restricted controls for managing
-                        administrator accounts and platform access.
-                    </p>
-                </div>
-
-                <div class="management-grid">
-                    <article class="management-card">
-                        <h3>Administrator Management</h3>
-                        <p>
-                            Appoint, review and deactivate
-                            election administrators.
-                        </p>
-                        <span class="status">COMING NEXT</span>
-                    </article>
-
-                    <article class="management-card">
-                        <h3>Platform Security</h3>
-                        <p>
-                            Review administrative access and
-                            security activity.
-                        </p>
-                        <span class="status">COMING NEXT</span>
-                    </article>
-                </div>
-            </section>
-
-        </div>
-
-    </main>
-
-    <footer>
-        Fantasy Election Kenya 2027
-        <br>
-        Independent prediction game. Not affiliated with IEBC
-        or the Government of Kenya.
-        <br>
-        Administrative actions must follow platform security rules.
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js"></script>
-
-    <script>
-        async function initializeAdminDashboard() {
-
-            const loadingScreen =
-                document.getElementById("loadingScreen");
-
-            const adminContent =
-                document.getElementById("adminContent");
-
-            const accessDenied =
-                document.getElementById("accessDenied");
-
-            const deniedMessage =
-                document.getElementById("deniedMessage");
-
-            try {
-
-                // STEP 1: Verify login session
-
-                const { data: sessionData, error: sessionError } =
-                    await window.supabaseClient.auth.getSession();
-
-                if (sessionError) {
-                    throw sessionError;
-                }
-
-                const session = sessionData.session;
-
-                if (!session) {
-                    window.location.replace("login.html");
-                    return;
-                }
-
-                // STEP 2: Verify active administrator status
-
-                const { data: activeAdmin, error: activeError } =
-                    await window.supabaseClient.rpc("is_active_admin");
-
-                if (activeError) {
-                    throw activeError;
-                }
-
-                if (activeAdmin !== true) {
-                    loadingScreen.style.display = "none";
-                    accessDenied.style.display = "block";
-                    return;
-                }
-
-                // STEP 3: Check super-admin status
-
-                const { data: superAdmin, error: superError } =
-                    await window.supabaseClient.rpc("is_super_admin");
-
-                if (superError) {
-                    throw superError;
-                }
-
-                // STEP 4: Display verified administrator workspace
-
-                document.getElementById("roleBadge").textContent =
-                    superAdmin === true
-                        ? "SUPER ADMINISTRATOR"
-                        : "ELECTION ADMINISTRATOR";
-
-                if (superAdmin === true) {
-                    document.getElementById(
-                        "superAdminSection"
-                    ).style.display = "block";
-                }
-
-                loadingScreen.style.display = "none";
-                adminContent.style.display = "block";
-
-            } catch (error) {
-
-                console.error("Admin authorization error:", error);
-
-                loadingScreen.style.display = "none";
-                accessDenied.style.display = "block";
-
-                deniedMessage.textContent =
-                    "We could not verify your administrator access. Please refresh or sign in again.";
-
-            }
-        }
-
-        // Start authorization check
-
-        initializeAdminDashboard();
-
-        // Logout
-
-        document.getElementById("logoutButton")
-            .addEventListener("click", async function() {
-
-                this.disabled = true;
-                this.textContent = "Logging out...";
-
-                const { error } =
-                    await window.supabaseClient.auth.signOut();
-
-                if (error) {
-                    console.error("Logout error:", error);
-
-                    alert("Unable to log out. Please try again.");
-
-                    this.disabled = false;
-                    this.textContent = "Log Out";
-                    return;
-                }
-
-                window.location.replace("login.html");
-            });
-    </script>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FEK 2027 Administration</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="broadsheet-app.css">
+<style>
+.admin-panel{background:var(--panel);border:1px solid var(--line);padding:24px;margin:24px 0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:700}.field input,.field select,.field textarea{padding:12px;border:1px solid var(--line);background:white;color:#111}.field textarea{min-height:100px}.full{grid-column:1/-1}.checks{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}.checks label{display:flex;gap:8px;align-items:center;font-size:13px}.checks input{width:18px;height:18px}.records{display:grid;gap:12px}.record{background:white;border:1px solid var(--line);padding:16px;display:flex;justify-content:space-between;gap:12px}.record p{font-size:13px;color:var(--muted);margin:4px 0}.tag{font-size:10px;border:1px solid var(--line);padding:3px 6px;margin:3px;display:inline-block}.message{font-size:13px;margin-top:12px;color:var(--muted)}@media(max-width:600px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.record{display:block}}
+</style></head><body>
+<header><div class="header-content"><div class="brand"><span>F</span> FEK 2027 | ADMINISTRATION</div><div class="header-actions"><a href="dashboard.html">Player Dashboard</a><button class="logout-button" id="logoutButton">Log Out</button></div></div></header>
+<main><div id="loadingScreen">Verifying administrator access…</div><section id="accessDenied"><h2>Access Restricted</h2><p id="deniedMessage">Your account does not have administrator access.</p><a href="dashboard.html" class="back-button">Return to Player Dashboard</a></section>
+<div id="adminContent"><section class="welcome"><div class="welcome-label">FEK ADMINISTRATION</div><h1>Candidate & Contest Management</h1><p>Register candidates, assign them to the correct 2027 electoral area, and manage verification and publication status.</p><div class="admin-badge" id="roleBadge">ADMINISTRATOR</div></section>
+<section><div class="section-heading"><h2>Live Platform Overview</h2><p>Real counts from Supabase.</p></div><div class="stats-grid"><div class="stat-card"><span>CANDIDATES</span><h2 id="candidateCount">—</h2></div><div class="stat-card"><span>CONTESTS</span><h2 id="contestCount">—</h2></div><div class="stat-card"><span>PENDING EVIDENCE</span><h2 id="evidenceCount">—</h2></div><div class="stat-card"><span>ACTIVE ADMINS</span><h2 id="adminCount">—</h2></div></div></section>
+<section class="admin-panel"><div class="section-heading"><h2>Register Candidate & Contest</h2><p>Creates a candidate profile and one separate contest entry. New entries default to unverified/unapproved unless you explicitly check those options.</p></div>
+<form id="candidateForm"><div class="form-grid">
+<div class="field"><label for="fullName">Candidate full name *</label><input id="fullName" maxlength="160" required></div>
+<div class="field"><label for="displayName">Display name</label><input id="displayName" maxlength="100"></div>
+<div class="field"><label for="photoUrl">Photo URL</label><input id="photoUrl" type="url" placeholder="https://…"></div>
+<div class="field"><label for="position">Position *</label><select id="position" required><option value="">Loading positions…</option></select></div>
+<div class="field"><label for="area">Electoral area *</label><select id="area" required disabled><option>Choose position first</option></select></div>
+<div class="field"><label for="party">Party name</label><input id="party" maxlength="120"></div>
+<div class="field"><label for="partyAbbr">Party abbreviation</label><input id="partyAbbr" maxlength="30"></div>
+<div class="field"><label for="status">Aspirant status *</label><select id="status"><option value="aspirant">Aspirant</option><option value="declared">Declared candidate</option><option value="incumbent">Incumbent seeking re-election</option><option value="withdrawn">Withdrawn</option><option value="unknown">Unconfirmed</option></select></div>
+<div class="field"><label for="year">Election year</label><input id="year" type="number" value="2027" min="2027" max="2027" required></div>
+<div class="field full"><label for="bio">Neutral biography / profile</label><textarea id="bio" maxlength="5000"></textarea></div></div>
+<div class="checks"><label><input type="checkbox" id="incumbent"> Incumbent</label><label><input type="checkbox" id="verified"> Mark candidate verified</label><label><input type="checkbox" id="approved"> Approve contest for public display</label><label><input type="checkbox" id="active" checked> Contest active</label></div>
+<button class="primary-button" id="save" type="submit">Register Candidate</button><button class="secondary-button" type="reset">Clear Form</button><div class="message" id="formMessage" role="status"></div></form></section>
+<section class="admin-panel"><div class="section-heading"><h2>Candidate Records</h2><p>Latest 60 candidate profiles with linked contests.</p></div><button class="secondary-button" id="refresh" type="button">Refresh</button><div class="records" id="records"><p>Loading records…</p></div><div class="message" id="listMessage"></div></section>
+<section class="super-admin-only" id="superAdminSection"><h2>Super Administrator</h2><p>Elevated access confirmed. Admin account controls will be added with server-side audit-safe actions.</p></section></div></main>
+<footer>Fantasy Election Kenya 2027<br>Independent prediction game. Not affiliated with IEBC or the Government of Kenya.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script>
+const $=id=>document.getElementById(id);let ready=false;
+const areaTypes={PRESIDENT:"NATIONAL",GOVERNOR:"COUNTY",SENATOR:"COUNTY",WOMAN_REP:"COUNTY",MP:"CONSTITUENCY",MCA:"WARD"};
+const pos=$("position"),area=$("area");
+const opt=(label,value="")=>{const o=document.createElement("option");o.textContent=label;o.value=value;return o;};
+const msg=(id,t,err=false)=>{$(id).textContent=t;$(id).style.color=err?"#7b2c42":"var(--muted)";};
+async function loadPositions(){const r=await window.supabaseClient.from("positions").select("id,code,name,sort_order,is_active").eq("is_active",true).order("sort_order");if(r.error)throw r.error;pos.replaceChildren(opt("Choose position"));r.data.forEach(p=>{const o=opt(p.name,p.id);o.dataset.code=p.code;pos.appendChild(o);});}
+async function loadAreas(){const code=pos.options[pos.selectedIndex]?.dataset.code,type=areaTypes[code];area.disabled=true;area.replaceChildren(opt("Loading…"));const r=await window.supabaseClient.from("electoral_areas").select("id,name,parent_id").eq("area_type",type).eq("is_active",true).order("name");if(r.error)throw r.error;if(type==="NATIONAL"){area.replaceChildren(opt("National — Kenya",r.data[0]?.id||""));area.disabled=!r.data.length;return;}if(type==="COUNTY"){area.replaceChildren(opt("Choose county"));r.data.forEach(a=>area.appendChild(opt(a.name,a.id)));area.disabled=false;return;}const parents=[...new Set(r.data.map(a=>a.parent_id).filter(Boolean))];const pr=await window.supabaseClient.from("electoral_areas").select("id,name").in("id",parents).order("name");if(pr.error)throw pr.error;const map=new Map(pr.data.map(p=>[p.id,p.name]));area.replaceChildren(opt(type==="WARD"?"Choose ward":"Choose constituency"));r.data.forEach(a=>area.appendChild(opt((map.get(a.parent_id)||"Parent")+" — "+a.name,a.id)));area.disabled=false;}
+async function stats(){const queries=[window.supabaseClient.from("candidates").select("id",{count:"exact",head:true}),window.supabaseClient.from("candidate_contests").select("id",{count:"exact",head:true}),window.supabaseClient.from("aspirant_evidence").select("id",{count:"exact",head:true}).eq("review_status","pending"),window.supabaseClient.from("admin_users").select("user_id",{count:"exact",head:true}).eq("is_active",true)];const rs=await Promise.all(queries);rs.forEach((r,i)=>{if(r.error)throw r.error;$(["candidateCount","contestCount","evidenceCount","adminCount"][i]).textContent=(r.count||0).toLocaleString();});}
+async function records(){const r=await window.supabaseClient.from("candidates").select("id,full_name,display_name,is_verified,is_active,created_at").order("created_at",{ascending:false}).limit(60);if(r.error)throw r.error;const cs=r.data||[],ids=cs.map(c=>c.id);let contests=[];if(ids.length){const cr=await window.supabaseClient.from("candidate_contests").select("candidate_id,position_id,electoral_area_id,election_year,party_name,is_approved,is_active,aspirant_status").in("candidate_id",ids);if(cr.error)throw cr.error;contests=cr.data||[];}const [p,a]=await Promise.all([window.supabaseClient.from("positions").select("id,name"),window.supabaseClient.from("electoral_areas").select("id,name")]);if(p.error)throw p.error;if(a.error)throw a.error;const pm=new Map(p.data.map(x=>[x.id,x.name])),am=new Map(a.data.map(x=>[x.id,x.name])),list=$("records");list.replaceChildren();if(!cs.length){list.innerHTML="<p>No candidates registered yet.</p>";return;}cs.forEach(c=>{const el=document.createElement("article");el.className="record";const info=document.createElement("div"),h=document.createElement("h3");h.textContent=c.display_name||c.full_name;info.appendChild(h);const p=document.createElement("p");p.textContent=c.full_name;info.appendChild(p);contests.filter(x=>x.candidate_id===c.id).forEach(x=>{const t=document.createElement("p");t.textContent=(pm.get(x.position_id)||"Position")+" / "+(am.get(x.electoral_area_id)||"Area")+" / "+x.election_year+(x.party_name?" / "+x.party_name:"");info.appendChild(t);["Contest "+(x.is_approved?"APPROVED":"UNAPPROVED"),x.is_active?"CONTEST ACTIVE":"CONTEST INACTIVE","Status: "+x.aspirant_status].forEach(s=>{const b=document.createElement("span");b.className="tag";b.textContent=s;info.appendChild(b);});});["Profile "+(c.is_verified?"VERIFIED":"UNVERIFIED"),c.is_active?"PROFILE ACTIVE":"PROFILE INACTIVE"].forEach(s=>{const b=document.createElement("span");b.className="tag";b.textContent=s;info.appendChild(b);});const actions=document.createElement("div");const v=document.createElement("button");v.className="secondary-button";v.textContent=c.is_verified?"Unverify":"Verify";v.onclick=()=>updateCandidate(c.id,{is_verified:!c.is_verified});const ac=document.createElement("button");ac.className="secondary-button";ac.textContent=c.is_active?"Deactivate":"Activate";ac.onclick=()=>updateCandidate(c.id,{is_active:!c.is_active});actions.append(v,ac);el.append(info,actions);list.appendChild(el);});}
+async function updateCandidate(id,changes){try{const r=await window.supabaseClient.from("candidates").update(changes).eq("id",id);if(r.error)throw r.error;msg("listMessage","Candidate profile updated.");await records();await stats();}catch(e){msg("listMessage",e.message,true);}}
+pos.onchange=()=>loadAreas().catch(e=>msg("formMessage","Area loading failed: "+e.message,true));
+$("candidateForm").onsubmit=async e=>{e.preventDefault();if(!ready)return;const b=$("save");b.disabled=true;b.textContent="Saving…";msg("formMessage","Saving candidate profile and contest…");try{if(!pos.value||!area.value)throw Error("Select a position and electoral area.");const c=await window.supabaseClient.from("candidates").insert({full_name:$("fullName").value.trim(),display_name:$("displayName").value.trim()||null,photo_url:$("photoUrl").value.trim()||null,biography:$("bio").value.trim()||null,is_verified:$("verified").checked,is_active:true}).select("id").single();if(c.error)throw c.error;const contest=await window.supabaseClient.from("candidate_contests").insert({candidate_id:c.data.id,position_id:pos.value,electoral_area_id:area.value,election_year:2027,is_incumbent:$("incumbent").checked,is_approved:$("approved").checked,is_active:$("active").checked,party_name:$("party").value.trim()||null,party_abbreviation:$("partyAbbr").value.trim()||null,aspirant_status:$("status").value});if(contest.error)throw Error("Candidate profile saved, but contest failed: "+contest.error.message+" (profile ID "+c.data.id+")");msg("formMessage","Candidate and contest registered.");$("candidateForm").reset();area.disabled=true;area.replaceChildren(opt("Choose position first"));await Promise.all([stats(),records()]);}catch(e){console.error(e);msg("formMessage",e.message||"Registration failed. Check RLS and required fields.",true);}finally{b.disabled=false;b.textContent="Register Candidate";}};
+$("refresh").onclick=()=>Promise.all([stats(),records()]).catch(e=>msg("listMessage",e.message,true));
+async function init(){try{const s=await window.supabaseClient.auth.getSession();if(s.error)throw s.error;if(!s.data.session){location.replace("login.html");return;}const a=await window.supabaseClient.rpc("is_active_admin");if(a.error)throw a.error;if(a.data!==true){$("loadingScreen").style.display="none";$("accessDenied").style.display="block";return;}const sa=await window.supabaseClient.rpc("is_super_admin");if(sa.error)throw sa.error;$("roleBadge").textContent=sa.data?"SUPER ADMINISTRATOR":"ELECTION ADMINISTRATOR";if(sa.data)$("superAdminSection").style.display="block";$("loadingScreen").style.display="none";$("adminContent").style.display="block";ready=true;await Promise.all([loadPositions(),stats(),records()]);}catch(e){console.error(e);$("loadingScreen").style.display="none";$("accessDenied").style.display="block";$("deniedMessage").textContent="Admin access or data could not be verified. Refresh or sign in again.";}}
+init();$("logoutButton").onclick=async function(){this.disabled=true;const r=await window.supabaseClient.auth.signOut();if(r.error){alert("Logout failed.");this.disabled=false;return;}location.replace("login.html");};
+</script></body></html>
