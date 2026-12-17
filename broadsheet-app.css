@@ -46,3 +46,33 @@ main{max-width:1160px}
 footer{background:var(--bg)!important;color:var(--muted)!important;border-top:2px solid var(--text)!important}
 @media(max-width:580px){.hero h1{font-size:42px!important}.auth-container,.register-container{padding:24px!important}.brand{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Mobile usability pass — FEK player/admin pages */
+img,svg,video{max-width:100%;height:auto}
+body{overflow-x:hidden}
+main{width:min(100% - 32px,1160px);margin-inline:auto}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;flex-wrap:wrap}
+.header-right,.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stats-grid,.categories-grid,.management-grid,.lower-grid{display:grid;gap:16px}
+.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.categories-grid,.management-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lower-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat-card,.category-card,.management-card,.dashboard-panel{min-width:0;padding:clamp(16px,3vw,24px)}
+input,select,textarea,button{max-width:100%;font:inherit}
+select,input,textarea{width:100%;min-height:44px}
+button,.logout-button{min-height:44px;padding:10px 16px;cursor:pointer}
+section{margin-block:clamp(24px,5vw,48px)}
+@media(max-width:760px){
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .categories-grid,.management-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lower-grid{grid-template-columns:1fr}
+ .header-content{align-items:flex-start}
+ .brand{max-width:100%;line-height:1.4}
+}
+@media(max-width:480px){
+ main{width:calc(100% - 24px)}
+ .stats-grid,.categories-grid,.management-grid{grid-template-columns:1fr}
+ .header-right,.header-actions{width:100%;justify-content:flex-start}
+ .welcome,.welcome-banner{padding:20px!important}
+ h1{overflow-wrap:anywhere}
+}
