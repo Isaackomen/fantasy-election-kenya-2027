@@ -17,3 +17,31 @@
 .section-pad,.hero-copy,.hero-side,.step,.league-board,.rules-list{animation:broadsheet-enter .45s ease both}
 @keyframes broadsheet-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.section-pad,.hero-copy,.hero-side,.step,.league-board,.rules-list{animation:none}}
+
+
+/* Election-red accent + nationwide coverage panel */
+:root{--red:#C52B32;--red-dark:#9F2028}
+.hero h1 span{color:var(--red)}
+.dot{background:var(--red)}
+.nav-cta{border-color:var(--red)}
+.vertical-rule{background:var(--red)}
+.slot:hover,.slot.selected{border-color:var(--red)}
+.slot:after,.slot-icon,.slot-pick b{color:var(--red)}
+.slot.selected{box-shadow:inset 0 0 0 1px var(--red)}
+.sample-tag,.player small{background:var(--red)}
+.step-no,.tally b,.table-mini i:first-child{color:var(--red)}
+.stamp-copy h2 span{color:var(--red)}
+.stamp-mark{border-color:var(--red);color:var(--red)}
+.sheet-meta b,.sheet-bottom b{color:var(--red)}
+.coverage-band{padding:62px 5%;background:var(--red);color:#fffdf7;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.coverage-band .kicker{color:#f7d8d8;margin-bottom:16px}
+.coverage-head h2{font:800 clamp(42px,6vw,72px)/.98 Fraunces,Georgia,serif;letter-spacing:-.055em;margin:0}
+.coverage-head h2 span{color:#f4d8c9}
+.coverage-head>p:last-child{font-size:16px;max-width:520px;margin:22px 0 0}
+.coverage-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.coverage-stats div{padding:18px;border:1px solid #efb8bb;background:var(--red-dark);display:flex;flex-direction:column;min-height:110px;justify-content:center}
+.coverage-stats div:first-child{grid-row:span 2}
+.coverage-stats strong{font:800 clamp(35px,5vw,58px)/1 Fraunces,Georgia,serif}
+.coverage-stats span{font-size:9px;font-weight:800;letter-spacing:.12em;margin-top:9px}
+.coverage-footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:15px;border-top:1px solid #efb8bb;padding-top:15px;font-size:9px;font-weight:800;letter-spacing:.1em}
+@media(max-width:760px){.coverage-band{grid-template-columns:1fr;padding:45px 4%;gap:25px}.coverage-stats div{min-height:95px}.coverage-footer{flex-wrap:wrap;font-size:8px}}
