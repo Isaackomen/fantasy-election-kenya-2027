@@ -218,8 +218,18 @@
           if (profileError) throw profileError;
           document.getElementById("playerName").textContent = profile.username || session.user.user_metadata?.username || "Player";
           document.getElementById("playerPoints").textContent = Number(profile.total_points || 0).toLocaleString();
-          const {data:areas,error:areasError} = await db.from("electoral_areas").select("id,name,area_type,parent_id").eq("is_active",true);
-          if (areasError) throw areasError;
+          // Fetch in pages so Supabase's default row limit cannot silently truncate the geography.
+          let areas = [];
+          for (let from = 0; ; from += 500) {
+            const {data:page,error:areasError} = await db.from("electoral_areas")
+              .select("id,name,area_type,parent_id")
+              .eq("is_active",true)
+              .order("name")
+              .range(from,from + 499);
+            if (areasError) throw areasError;
+            areas = areas.concat(page || []);
+            if (!page || page.length < 500) break;
+          }
           const counties = areas.filter(a => a.area_type === "COUNTY").sort((a,b)=>a.name.localeCompare(b.name));
           const constituencies = areas.filter(a => a.area_type === "CONSTITUENCY");
           const wards = areas.filter(a => a.area_type === "WARD");
