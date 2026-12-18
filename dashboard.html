@@ -1,311 +1,290 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="theme-color" content="#090c17">
+    <meta name="theme-color" content="#F3EFE6">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Player Dashboard | Fantasy Election Kenya 2027</title>
-
-        <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="broadsheet-app.css">
+    <title>Player Game Centre | Fantasy Election Kenya 2027</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="broadsheet-app.css">
+    <style>
+      .game-shell{max-width:1160px;margin:auto;padding:26px 20px 70px}
+      .game-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0 20px;border-bottom:1px solid #bdb6a8}
+      .game-nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+      .game-nav-links a{font-size:12px;font-weight:700;color:#5c584f}
+      .game-nav-links a:hover{color:#3B1F8F}
+      .game-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+      .game-brand-mark{width:38px;height:38px;border:2px solid #3B1F8F;border-radius:50%;display:grid;place-items:center;color:#3B1F8F;font:800 23px Fraunces,Georgia,serif}
+      .game-hero{margin:26px 0 22px;display:grid;grid-template-columns:1.1fr .9fr;min-height:390px;background:#111;color:#F3EFE6;overflow:hidden}
+      .game-hero-copy{padding:clamp(26px,5vw,58px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+      .game-kicker,.micro-label{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3B1F8F}
+      .game-hero .game-kicker{color:#c8b8f4}
+      .game-hero h1{font:600 clamp(38px,5.2vw,65px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.04em;color:#F3EFE6;margin:15px 0}
+      .game-hero p{max-width:510px;color:#d4cfc5;font-size:14px;line-height:1.8}
+      .game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+      .game-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#3B1F8F;color:#fff;border:1px solid #3B1F8F;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+      .game-btn:hover{background:#5233ad;color:#fff;transform:translateY(-2px)}
+      .game-btn-light{background:transparent;border-color:#8f879d;color:#F3EFE6}
+      .game-hero-visual{position:relative;min-height:300px;background:#28231f url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80') center/cover}
+      .game-hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1115,transparent 55%),linear-gradient(0deg,#1119,transparent 55%)}
+      .hero-image-caption{position:absolute;z-index:1;left:22px;bottom:20px;color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em}
+      .quick-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 46px}
+      .quick-stat{background:#fffdf7;border:1px solid #bdb6a8;padding:17px 19px}
+      .quick-stat strong{display:block;font:700 clamp(26px,3vw,36px) Fraunces,Georgia,serif;color:#3B1F8F}
+      .quick-stat span{font-size:10px;color:#5c584f;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+      .game-section{margin:48px 0}
+      .game-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+      .game-section-head h2{font:600 clamp(27px,4vw,39px)/1.1 Fraunces,Georgia,serif;margin-top:8px}
+      .game-section-head p{max-width:430px;color:#5c584f;font-size:13px}
+      .positions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      .position-tile{display:flex;flex-direction:column;min-height:155px;padding:20px;background:#fffdf7;border:1px solid #bdb6a8;color:#111;transition:.2s}
+      .position-tile:hover{border-color:#3B1F8F;transform:translateY(-3px)}
+      .position-index{font-size:10px;color:#3B1F8F;font-weight:900;letter-spacing:.1em}
+      .position-tile h3{font:600 23px Fraunces,Georgia,serif;margin:14px 0 6px}
+      .position-tile p{font-size:12px;color:#5c584f;line-height:1.6}
+      .position-tile span:last-child{margin-top:auto;padding-top:12px;font-size:10px;font-weight:800;color:#3B1F8F;text-transform:uppercase;letter-spacing:.08em}
+      .explore-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}
+      .explore-picker{padding:24px;background:#e8e2d6;border:1px solid #bdb6a8}
+      .explore-picker label{display:block;font-size:11px;font-weight:800;margin:15px 0 7px}
+      .explore-picker select{width:100%;min-height:46px;padding:10px;border:1px solid #bdb6a8;background:#fffdf7;color:#111}
+      .explore-result{padding:25px;background:#111;color:#F3EFE6;min-height:230px}
+      .explore-result h3{font:600 30px Fraunces,Georgia,serif;margin:8px 0}
+      .explore-result p{font-size:13px;color:#d4cfc5}
+      .explore-counts{display:flex;gap:25px;flex-wrap:wrap;margin-top:24px}
+      .explore-counts strong{display:block;font:700 27px Fraunces,Georgia,serif;color:#d2c3fa}
+      .explore-counts span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#d4cfc5}
+      .discover-wrap{background:#e8e2d6;padding:25px;border:1px solid #bdb6a8}
+      .discover-stage{position:relative;min-height:300px;background:#29251f center/cover;display:flex;align-items:end;padding:25px;color:#fff;transition:background-image .3s ease}
+      .discover-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111d,transparent 75%)}
+      .discover-copy{position:relative;z-index:1;max-width:520px}
+      .discover-copy small{font-size:10px;font-weight:800;letter-spacing:.15em;color:#e7d8b5}
+      .discover-copy h3{font:600 35px Fraunces,Georgia,serif;margin:6px 0}
+      .discover-copy p{font-size:12px;color:#f0ece5}
+      .discover-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px}
+      .discover-dots{display:flex;gap:7px}
+      .discover-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#bdb6a8}
+      .discover-dot.active{background:#3B1F8F}
+      .arrow-btn{width:42px;height:42px;background:#111;color:#fff;border:0;font-size:20px}
+      .interactive-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .interactive-panel{padding:23px;background:#fffdf7;border:1px solid #bdb6a8}
+      .interactive-panel h3{font:600 24px Fraunces,Georgia,serif;margin:8px 0}
+      .interactive-panel p{font-size:12px;color:#5c584f}
+      .accordion-item{border-top:1px solid #d5cec2}
+      .accordion-trigger{display:flex;width:100%;justify-content:space-between;gap:12px;padding:14px 0;background:transparent;border:0;text-align:left;font-size:12px;font-weight:800;color:#111}
+      .accordion-content{display:none;padding:0 0 15px;color:#5c584f;font-size:12px}
+      .accordion-item.open .accordion-content{display:block}
+      .quiz-options{display:grid;gap:8px;margin-top:14px}
+      .quiz-option{padding:11px 13px;text-align:left;border:1px solid #bdb6a8;background:#F3EFE6;font-size:12px;color:#111}
+      .quiz-option:hover,.quiz-option.selected{border-color:#3B1F8F;background:#e8e2f2}
+      .quiz-feedback{min-height:22px;margin-top:12px;font-size:11px;font-weight:700;color:#3B1F8F}
+      .rewards-panel{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:28px;background:#3B1F8F;color:#fff}
+      .rewards-panel h2{font:600 31px Fraunces,Georgia,serif;margin:6px 0}
+      .rewards-panel p{font-size:12px;color:#e4dcf4;max-width:650px}
+      .rewards-tag{padding:9px 12px;border:1px solid #c9b9ed;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+      .game-footer{padding:28px 0;border-top:2px solid #111;text-align:center;color:#5c584f;font-size:11px;line-height:1.8}
+      .mobile-menu-toggle{display:none}
+      @media(max-width:760px){.game-hero{grid-template-columns:1fr}.game-hero-visual{min-height:230px}.quick-stats{grid-template-columns:repeat(2,1fr)}.positions-grid{grid-template-columns:repeat(2,1fr)}.explore-layout{grid-template-columns:1fr}.game-section-head{display:block}.game-section-head p{margin-top:10px}.interactive-grid{grid-template-columns:1fr}.game-nav{align-items:flex-start;flex-direction:column}.game-nav-links{gap:13px}}
+      @media(max-width:480px){.game-shell{padding:14px 12px 45px}.game-hero-copy{padding:27px 21px}.game-hero h1{font-size:43px}.positions-grid{grid-template-columns:1fr 1fr}.position-tile{padding:15px;min-height:165px}.position-tile h3{font-size:20px}.quick-stat{padding:14px}.discover-stage{min-height:260px}.discover-copy h3{font-size:29px}.rewards-panel{grid-template-columns:1fr}.game-nav-links a{font-size:11px}}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+    </style>
 </head>
-
 <body>
-
-    <div id="loadingScreen">
-        Checking your player account...
-        <div id="errorMessage"></div>
-    </div>
-
+    <div id="loadingScreen">Checking your player account...<div id="errorMessage"></div></div>
     <div id="dashboardContent">
-
-        <header>
-            <div class="header-content">
-
-                <div class="brand">
-                    <span>F</span> FANTASY ELECTION KENYA 2027
-                </div>
-
-                <div class="header-right">
-                    <a href="team.html">Build Your Team</a>\n                    <a href="#categories">Predictions</a>
-                    <a href="#leagues">Leagues</a>
-
-                    <button class="logout-button" id="logoutButton">
-                        Log Out
-                    </button>
-                </div>
-
-            </div>
+      <div class="game-shell">
+        <header class="game-nav">
+          <a class="game-brand" href="dashboard.html"><span class="game-brand-mark">F</span><span>FEK 2027 <small style="display:block;font-size:9px;color:#5c584f;letter-spacing:.12em">THE GAME CENTRE</small></span></a>
+          <nav class="game-nav-links" aria-label="Player navigation">
+            <a href="#your-team">YOUR TEAM</a><a href="#explore-kenya">EXPLORE KENYA</a><a href="#how-to-play">HOW TO PLAY</a><a href="#rewards">REWARDS</a>
+            <button class="logout-button" id="logoutButton">Log Out</button>
+          </nav>
         </header>
 
         <main>
+          <section class="game-hero">
+            <div class="game-hero-copy">
+              <span class="game-kicker">YOUR KNOWLEDGE. YOUR TEAM. YOUR GAME.</span>
+              <h1>Kenya is your playing field.</h1>
+              <p>Six elective positions. 47 counties. 290 constituencies. 1,450 wards. Build your fantasy team and test how well you understand the country's electoral landscape.</p>
+              <div class="game-actions">
+                <a class="game-btn" href="team.html">Build your team →</a>
+                <a class="game-btn game-btn-light" href="#how-to-play">Discover how it works</a>
+              </div>
+              <p style="margin-top:15px;font-size:10px;color:#c8c0b5">Welcome back, <strong id="playerName">Player</strong>.</p>
+            </div>
+            <div class="game-hero-visual" role="img" aria-label="Kenyan landscape">
+              <span class="hero-image-caption">ONE COUNTRY. THOUSANDS OF LOCAL STORIES.</span>
+            </div>
+          </section>
 
-            <!-- WELCOME -->
+          <section class="quick-stats" aria-label="Kenya electoral facts">
+            <div class="quick-stat"><strong id="countyTotal">47</strong><span>Counties</span></div>
+            <div class="quick-stat"><strong id="constituencyTotal">290</strong><span>Constituencies</span></div>
+            <div class="quick-stat"><strong id="wardTotal">1,450</strong><span>Wards</span></div>
+            <div class="quick-stat"><strong id="playerPoints">0</strong><span>Your game points</span></div>
+          </section>
 
-            <section class="welcome-banner">
+          <section class="game-section" id="your-team">
+            <div class="game-section-head"><div><span class="game-kicker">START HERE</span><h2>Every great season starts with a team.</h2></div><p>Choose one candidate for each elective position. Your team is your entry point into the FEK game.</p></div>
+            <div class="positions-grid">
+              <a class="position-tile" href="team.html"><span class="position-index">01 / NATIONAL</span><h3>President</h3><p>Explore the national presidential contest.</p><span>Choose your candidate →</span></a>
+              <a class="position-tile" href="team.html"><span class="position-index">02 / COUNTY</span><h3>Governor</h3><p>Explore gubernatorial contests across 47 counties.</p><span>Choose your candidate →</span></a>
+              <a class="position-tile" href="team.html"><span class="position-index">03 / COUNTY</span><h3>Senator</h3><p>Explore the Senate contest in each county.</p><span>Choose your candidate →</span></a>
+              <a class="position-tile" href="team.html"><span class="position-index">04 / COUNTY</span><h3>Woman Representative</h3><p>Explore county Woman Representative contests.</p><span>Choose your candidate →</span></a>
+              <a class="position-tile" href="team.html"><span class="position-index">05 / CONSTITUENCY</span><h3>MP</h3><p>Explore parliamentary contests across constituencies.</p><span>Choose your candidate →</span></a>
+              <a class="position-tile" href="team.html"><span class="position-index">06 / WARD</span><h3>MCA</h3><p>Explore Member of County Assembly contests.</p><span>Choose your candidate →</span></a>
+            </div>
+          </section>
 
-                <div class="welcome-label">
-                    YOUR PLAYER DASHBOARD
+          <section class="game-section" id="explore-kenya">
+            <div class="game-section-head"><div><span class="game-kicker">KNOW THE PLAYING FIELD</span><h2>Explore Kenya, one county at a time.</h2></div><p>Learn how national, county, constituency and ward boundaries fit together. Choose a county to explore its electoral areas.</p></div>
+            <div class="explore-layout">
+              <div class="explore-picker">
+                <span class="micro-label">COUNTY EXPLORER</span>
+                <label for="countyExplorer">Select a county</label>
+                <select id="countyExplorer"><option value="">Loading counties...</option></select>
+                <p style="margin-top:15px;font-size:11px;color:#5c584f">County information is loaded from FEK's electoral-area database.</p>
+              </div>
+              <div class="explore-result" aria-live="polite">
+                <span class="micro-label" style="color:#c8b8f4">YOUR SELECTED COUNTY</span>
+                <h3 id="exploreCountyName">Discover the 47 counties</h3>
+                <p id="exploreCountyDescription">Choose a county to see the constituencies and wards represented in the FEK database.</p>
+                <div class="explore-counts"><div><strong id="exploreConstituencies">—</strong><span>Constituencies</span></div><div><strong id="exploreWards">—</strong><span>Wards</span></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-section">
+            <div class="game-section-head"><div><span class="game-kicker">DISCOVER THE COUNTRY</span><h2>Different places. Different stories.</h2></div><p>A visual journey through Kenya's cities, landscapes and regions. County-specific imagery and candidate spotlights can expand as the game grows.</p></div>
+            <div class="discover-wrap">
+              <div class="discover-stage" id="discoverStage">
+                <div class="discover-copy"><small id="discoverRegion">KENYA · EAST AFRICA</small><h3 id="discoverTitle">Nairobi City</h3><p id="discoverDescription">The capital's skyline and the centre of national political life.</p></div>
+              </div>
+              <div class="discover-controls">
+                <div class="discover-dots" id="discoverDots" aria-label="Choose a destination"></div>
+                <div><button class="arrow-btn" id="discoverPrev" aria-label="Previous destination">←</button> <button class="arrow-btn" id="discoverNext" aria-label="Next destination">→</button></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-section" id="how-to-play">
+            <div class="game-section-head"><div><span class="game-kicker">LEARN THE GAME</span><h2>Know the rules before you play.</h2></div><p>FEK is a fantasy prediction game. It is not an opinion poll, a real ballot or an official election result.</p></div>
+            <div class="interactive-grid">
+              <div class="interactive-panel">
+                <span class="micro-label">HOW IT WORKS</span><h3>Build. Compete. Learn.</h3>
+                <div class="accordion-item open"><button class="accordion-trigger" aria-expanded="true">01 — Build your six-position team <span>+</span></button><div class="accordion-content">Select one eligible candidate for President, Governor, Senator, Woman Representative, MP and MCA. Each selection must match its electoral area.</div></div>
+                <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">02 — Choose your captain and vice-captain <span>+</span></button><div class="accordion-content">Assign the captain and vice-captain according to the published game rules. Any scoring multipliers must be shown clearly before predictions open.</div></div>
+                <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">03 — Join leagues and compare results <span>+</span></button><div class="accordion-content">Private leagues are intended to let friends and groups compete. League creation and live rankings will appear when those features are available.</div></div>
+                <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">04 — Earn points through predictions <span>+</span></button><div class="accordion-content">Points will be calculated using the published scoring rules and verified election outcomes. FEK does not count actual votes or influence elections.</div></div>
+              </div>
+              <div class="interactive-panel">
+                <span class="micro-label">QUICK KNOWLEDGE CHECK</span><h3>Test your Kenya facts.</h3>
+                <p>How many constituencies are represented in Kenya's electoral structure?</p>
+                <div class="quiz-options" id="quizOptions">
+                  <button class="quiz-option" data-correct="false">47</button>
+                  <button class="quiz-option" data-correct="true">290</button>
+                  <button class="quiz-option" data-correct="false">1,450</button>
                 </div>
+                <div class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose an answer to check your knowledge.</div>
+              </div>
+            </div>
+          </section>
 
-                <h1>Welcome back, <span id="playerName">Player</span>!</h1>
-
-                <p>
-                    Your election prediction journey starts here.
-                    Explore Kenya's six elective positions, follow the
-                    races and compete with other players.
-                </p>
-
-                <div class="player-badge">
-                    PLAYER ACCOUNT ACTIVE
-                </div>
-
-            </section>
-
-            <!-- PLAYER STATISTICS -->
-
-            <section class="stats-grid">
-
-                <div class="stat-card">
-                    <span>TOTAL POINTS</span>
-                    <h2 id="totalPoints">0</h2>
-                    <small>Your accumulated game points</small>
-                </div>
-
-                <div class="stat-card">
-                    <span>PREDICTIONS MADE</span>
-                    <h2 id="predictionsMade">0</h2>
-                    <small>Your submitted predictions</small>
-                </div>
-
-                <div class="stat-card">
-                    <span>LEAGUE RANK</span>
-                    <h2>--</h2>
-                    <small>League ranking system coming soon</small>
-                </div>
-
-            </section>
-
-            <!-- ELECTION CATEGORIES -->
-
-            <section id="categories">
-
-                <div class="section-heading">
-                    <h2>Explore Election Categories</h2>
-
-                    <p>
-                        Six elective positions. Thousands of political
-                        races across Kenya.
-                    </p>
-                </div>
-
-                <div class="categories-grid">
-
-                    <article class="category-card">
-                        <div class="category-icon">🏛️</div>
-                        <h3>President</h3>
-                        <p>Predict who will lead Kenya as the next President.</p>
-                        <span class="category-status">COMING SOON</span>
-                    </article>
-
-                    <article class="category-card">
-                        <div class="category-icon">🏢</div>
-                        <h3>Governor</h3>
-                        <p>Explore gubernatorial races across all 47 counties.</p>
-                        <span class="category-status">COMING SOON</span>
-                    </article>
-
-                    <article class="category-card">
-                        <div class="category-icon">⚖️</div>
-                        <h3>Senator</h3>
-                        <p>Follow the Senate races in Kenya's counties.</p>
-                        <span class="category-status">COMING SOON</span>
-                    </article>
-
-                    <article class="category-card">
-                        <div class="category-icon">👩</div>
-                        <h3>Woman Representative</h3>
-                        <p>Explore the county Woman Representative races.</p>
-                        <span class="category-status">COMING SOON</span>
-                    </article>
-
-                    <article class="category-card">
-                        <div class="category-icon">🏛️</div>
-                        <h3>Member of Parliament</h3>
-                        <p>Explore parliamentary races across constituencies.</p>
-                        <span class="category-status">COMING SOON</span>
-                    </article>
-
-                    <article class="category-card">
-                        <div class="category-icon">📍</div>
-                        <h3>MCA</h3>
-                        <p>Explore ward-level Member of County Assembly races.</p>
-                        <span class="category-status">COMING SOON</span>
-                    </article>
-
-                </div>
-
-            </section>
-
-            <!-- LEAGUES AND LEADERBOARD -->
-
-            <section class="lower-grid" id="leagues">
-
-                <div class="dashboard-panel">
-                    <h3>🏆 Leaderboard</h3>
-
-                    <p>
-                        See how you compare with other players.
-                        Your position will appear here once the
-                        scoring and leaderboard systems are connected.
-                    </p>
-
-                    <span class="panel-status">LEADERBOARD COMING SOON</span>
-                </div>
-
-                <div class="dashboard-panel">
-                    <h3>👥 Private Leagues</h3>
-
-                    <p>
-                        Create a private competition with friends,
-                        colleagues or family and see who predicts
-                        the election best.
-                    </p>
-
-                    <span class="panel-status">PRIVATE LEAGUES COMING SOON</span>
-                </div>
-
-            </section>
-
+          <section class="game-section" id="rewards">
+            <div class="rewards-panel">
+              <div><span class="micro-label" style="color:#d8c9f4">RECOGNITION & REWARDS</span><h2>Play for the challenge. Stay for the bragging rights.</h2><p>FEK is being developed with the ambition to recognise outstanding players and league performances. Any prizes, sponsors, eligibility rules and award values will be announced only when formally confirmed.</p></div>
+              <span class="rewards-tag">Prize details to be announced</span>
+            </div>
+          </section>
         </main>
-
-        <footer>
-            Fantasy Election Kenya 2027
-            <br>
-            Independent prediction game. Not affiliated with IEBC
-            or the Government of Kenya.
-            <br>
-            Play responsibly. Predictions are not actual votes.
-        </footer>
-
+        <footer class="game-footer">FANTASY ELECTION KENYA 2027<br>Independent fantasy prediction game. Not affiliated with IEBC or the Government of Kenya.<br>Predictions are not votes. Candidate listings do not imply official nomination or endorsement.</footer>
+      </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="auth.js"></script>
-
     <script>
-        async function loadDashboard() {
-
-            const loadingScreen =
-                document.getElementById("loadingScreen");
-
-            const dashboardContent =
-                document.getElementById("dashboardContent");
-
-            const errorMessage =
-                document.getElementById("errorMessage");
-
-            try {
-
-                // STEP 1: Verify the player's login session
-
-                const { data: sessionData, error: sessionError } =
-                    await window.supabaseClient.auth.getSession();
-
-                if (sessionError) {
-                    throw sessionError;
-                }
-
-                const session = sessionData.session;
-
-                if (!session) {
-                    window.location.replace("login.html");
-                    return;
-                }
-
-                // STEP 2: Fetch the player's profile from Supabase
-
-                const { data: profile, error: profileError } =
-                    await window.supabaseClient
-                        .from("profiles")
-                        .select("username, total_points, predictions_made")
-                        .eq("id", session.user.id)
-                        .single();
-
-                if (profileError) {
-                    throw profileError;
-                }
-
-                if (!profile) {
-                    throw new Error("Your player profile could not be found.");
-                }
-
-                // STEP 3: Display the real profile information
-
-                const username =
-                    profile.username ||
-                    session.user.user_metadata?.username ||
-                    "Player";
-
-                document.getElementById("playerName").textContent =
-                    username;
-
-                document.getElementById("totalPoints").textContent =
-                    Number(profile.total_points || 0).toLocaleString();
-
-                document.getElementById("predictionsMade").textContent =
-                    Number(profile.predictions_made || 0).toLocaleString();
-
-                // STEP 4: Display the dashboard
-
-                loadingScreen.style.display = "none";
-                dashboardContent.style.display = "block";
-
-            } catch (error) {
-
-                console.error("Dashboard loading error:", error);
-
-                errorMessage.style.display = "block";
-
-                errorMessage.textContent =
-                    "We couldn't load your player profile. Please refresh the page or sign in again.";
-
-            }
+      const db = window.supabaseClient;
+      async function loadDashboard() {
+        const loading = document.getElementById("loadingScreen");
+        const content = document.getElementById("dashboardContent");
+        const error = document.getElementById("errorMessage");
+        try {
+          const {data: sessionData,error:sessionError} = await db.auth.getSession();
+          if (sessionError) throw sessionError;
+          const session = sessionData.session;
+          if (!session) { window.location.replace("login.html"); return; }
+          const {data:profile,error:profileError} = await db.from("profiles").select("username,total_points,predictions_made").eq("id",session.user.id).single();
+          if (profileError) throw profileError;
+          document.getElementById("playerName").textContent = profile.username || session.user.user_metadata?.username || "Player";
+          document.getElementById("playerPoints").textContent = Number(profile.total_points || 0).toLocaleString();
+          const {data:areas,error:areasError} = await db.from("electoral_areas").select("id,name,area_type,parent_id").eq("is_active",true);
+          if (areasError) throw areasError;
+          const counties = areas.filter(a => a.area_type === "COUNTY").sort((a,b)=>a.name.localeCompare(b.name));
+          const constituencies = areas.filter(a => a.area_type === "CONSTITUENCY");
+          const wards = areas.filter(a => a.area_type === "WARD");
+          document.getElementById("countyTotal").textContent = counties.length.toLocaleString();
+          document.getElementById("constituencyTotal").textContent = constituencies.length.toLocaleString();
+          document.getElementById("wardTotal").textContent = wards.length.toLocaleString();
+          const picker = document.getElementById("countyExplorer");
+          picker.innerHTML = '<option value="">Choose a county</option>';
+          counties.forEach(c => { const o=document.createElement("option");o.value=c.id;o.textContent=c.name;picker.appendChild(o); });
+          picker.addEventListener("change",()=>{
+            const county=counties.find(c=>c.id===picker.value);
+            if(!county){document.getElementById("exploreCountyName").textContent="Discover the 47 counties";document.getElementById("exploreCountyDescription").textContent="Choose a county to see its electoral areas.";document.getElementById("exploreConstituencies").textContent="—";document.getElementById("exploreWards").textContent="—";return;}
+            const countyConstituencies=constituencies.filter(a=>a.parent_id===county.id);
+            const countyWards=wards.filter(w=>countyConstituencies.some(c=>c.id===w.parent_id));
+            document.getElementById("exploreCountyName").textContent=county.name;
+            document.getElementById("exploreCountyDescription").textContent=county.name+" County has "+countyConstituencies.length+" constituencies and "+countyWards.length+" wards currently listed in the FEK electoral-area database.";
+            document.getElementById("exploreConstituencies").textContent=countyConstituencies.length;
+            document.getElementById("exploreWards").textContent=countyWards.length;
+          });
+          loading.style.display="none";
+          content.style.display="block";
+        } catch (e) {
+          console.error("Dashboard loading error:",e);
+          error.style.display="block";
+          error.textContent="We couldn't load your player dashboard. Please refresh the page or sign in again.";
         }
+      }
+      loadDashboard();
 
-        // Load dashboard when page opens
+      document.getElementById("logoutButton").addEventListener("click",async function(){
+        const button=this;button.disabled=true;button.textContent="Logging out...";
+        const {error}=await db.auth.signOut();
+        if(error){alert("Unable to log out. Please try again.");button.disabled=false;button.textContent="Log Out";return;}
+        window.location.replace("login.html");
+      });
 
-        loadDashboard();
+      document.querySelectorAll(".accordion-trigger").forEach(button=>button.addEventListener("click",()=>{
+        const item=button.closest(".accordion-item");const open=item.classList.toggle("open");button.setAttribute("aria-expanded",String(open));
+      }));
 
-        // LOGOUT FUNCTION
+      document.querySelectorAll(".quiz-option").forEach(button=>button.addEventListener("click",()=>{
+        document.querySelectorAll(".quiz-option").forEach(b=>b.classList.remove("selected"));
+        button.classList.add("selected");
+        document.getElementById("quizFeedback").textContent=button.dataset.correct==="true"?"Correct. Kenya has 290 constituencies.":"Not quite. There are 47 counties and 1,450 wards; Kenya has 290 constituencies.";
+      }));
 
-        document.getElementById("logoutButton")
-            .addEventListener("click", async function() {
-
-                const button = this;
-
-                button.disabled = true;
-                button.textContent = "Logging out...";
-
-                const { error } =
-                    await window.supabaseClient.auth.signOut();
-
-                if (error) {
-
-                    alert("Unable to log out. Please try again.");
-
-                    button.disabled = false;
-                    button.textContent = "Log Out";
-
-                    return;
-                }
-
-                window.location.replace("login.html");
-
-            });
-
+      const destinations=[
+        {region:"CAPITAL CITY",title:"Nairobi City",description:"The capital's skyline and the centre of national political life.",image:"https://images.unsplash.com/photo-1611348586804-61bf6c080437?auto=format&fit=crop&w=1400&q=80"},
+        {region:"COASTAL KENYA",title:"Mombasa",description:"A historic coastal city shaped by the Indian Ocean and centuries of trade.",image:"https://images.unsplash.com/photo-1596005554384-d293674c91d7?auto=format&fit=crop&w=1400&q=80"},
+        {region:"LAKE REGION",title:"Kisumu",description:"A lakeside city on the shores of Lake Victoria.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80"},
+        {region:"NORTH RIFT",title:"Eldoret",description:"A growing city in the North Rift region.",image:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=80"}
+      ];
+      let destinationIndex=0;
+      function renderDestination(){
+        const d=destinations[destinationIndex];
+        document.getElementById("discoverStage").style.backgroundImage="linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,.05)),url('"+d.image+"')";
+        document.getElementById("discoverRegion").textContent=d.region;
+        document.getElementById("discoverTitle").textContent=d.title;
+        document.getElementById("discoverDescription").textContent=d.description;
+        document.getElementById("discoverDots").innerHTML="";
+        destinations.forEach((item,index)=>{const dot=document.createElement("button");dot.className="discover-dot"+(index===destinationIndex?" active":"");dot.setAttribute("aria-label","Show "+item.title);dot.addEventListener("click",()=>{destinationIndex=index;renderDestination();});document.getElementById("discoverDots").appendChild(dot);});
+      }
+      document.getElementById("discoverPrev").addEventListener("click",()=>{destinationIndex=(destinationIndex+destinations.length-1)%destinations.length;renderDestination();});
+      document.getElementById("discoverNext").addEventListener("click",()=>{destinationIndex=(destinationIndex+1)%destinations.length;renderDestination();});
+      renderDestination();
     </script>
-
 </body>
 </html>
